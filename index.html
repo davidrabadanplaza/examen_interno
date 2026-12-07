@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test reglamento interno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: entrenador exigente pero claro; tarjeta de árbitro en el bolsillo.
+   IDEA: la libreta y las tarjetas del árbitro: amarilla para avisar, verde/roja para corregir.
+   PICTURE: la propia pregunta en una tarjeta grande; el césped como banda de fondo arriba.
+   COLOUR/TYPE: verde césped profundo, blanco, amarillo tarjeta; Barlow Condensed + Barlow.
+   LAYOUT: una columna de 640px, pensada para móvil (Vivo Y33s), botones de 52px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2ee,#0d1410);--card:light-dark(#ffffff,#16211b);--ink:light-dark(#121a15,#e8efe9);--soft:light-dark(#5b6b61,#9db0a3);
+--line:light-dark(#d6ded8,#2a3a30);--pitch:#0f5a36;--pitch2:#0b4a2c;--yel:#f5c400;--ok:#1f9d55;--okbg:light-dark(#e3f6ea,#123622);--ko:#d62839;--kobg:light-dark(#fde6e8,#3a1418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:repeating-linear-gradient(90deg,var(--pitch) 0 48px,var(--pitch2) 48px 96px);color:#fff;padding:22px 0 54px;position:relative}
+.top::after{content:"";position:absolute;left:50%;bottom:-1px;width:120px;height:60px;transform:translateX(-50%);border:2px solid rgba(255,255,255,.35);border-bottom:0;border-radius:60px 60px 0 0}
+.top h1{font-size:clamp(30px,8vw,42px)}
+.top p{margin:6px 0 0;opacity:.85;font-size:15px}
+.bar{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.home{background:rgba(255,255,255,.14);border:0;border-radius:10px;padding:8px 12px;color:#fff;font-weight:600;min-height:40px}
+main{margin-top:-34px;position:relative;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.08);margin-bottom:14px}
+.lbl{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 8px}
+.hide{display:none!important}
+</style>
+<header class="top"><div class="wrap">
+ <div class="bar"><h1 id="ttl">Reglamento interno</h1><button class="home hide" id="homeBtn" type="button">Inicio</button></div>
+ <p id="sub">Test tipo examen · RFEF, 2ª Federación y FVS</p>
+</div></header>
+
+<main class="wrap">
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.st{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.st b{display:block;font:700 28px/1 "Barlow Condensed",sans-serif}
+.st span{font-size:13px;color:var(--soft)}
+.nums{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.nums input{flex:1;accent-color:var(--pitch);height:32px}
+.nums output{font:700 34px/1 "Barlow Condensed",sans-serif;width:46px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:14px;font-weight:600;font-size:17px;padding:12px 16px}
+.go{background:var(--pitch);color:#fff}
+.fail{background:var(--yel);color:#1a1400;margin-top:10px}
+.fail[disabled]{opacity:.45;cursor:default}
+.ghost{background:transparent;border:1.5px solid var(--line);margin-top:10px;font-size:15px;min-height:46px}
+.yc{width:16px;height:22px;border-radius:3px;background:#1a1400;opacity:.85;transform:rotate(8deg)}
+.note{font-size:13px;color:var(--soft);margin:12px 0 0}
+.confirm{margin-top:10px;padding:14px;border-radius:12px;background:var(--kobg)}
+.confirm p{margin:0 0 10px;font-size:15px}
+.row{display:flex;gap:8px}.row .btn{min-height:46px;font-size:15px}
+.kill{background:var(--ko);color:#fff}
+</style>
+<section id="vHome">
+ <div class="card">
+  <div class="stats">
+   <div class="st"><b id="sTot">0</b><span>preguntas</span></div>
+   <div class="st"><b id="sFail">0</b><span>falladas</span></div>
+   <div class="st"><b id="sDone">0</b><span>tests hechos</span></div>
+  </div>
+  <p class="lbl">Número de preguntas</p>
+  <div class="nums"><input id="n" type="range" min="10" max="20" step="1" value="15" aria-label="Número de preguntas"><output id="nOut">15</output></div>
+  <p class="lbl">Temas</p>
+  <div class="chips" id="chips"></div>
+  <button class="btn go" id="start" type="button">Empezar test</button>
+  <button class="btn fail" id="startFail" type="button"><span class="yc"></span><span id="failTxt">Test de falladas</span></button>
+  <button class="btn ghost" id="reset" type="button">Borrar mis falladas</button>
+  <div class="confirm hide" id="conf"><p>¿Seguro? Se borrará tu lista de falladas en este móvil.</p><div class="row"><button class="btn ghost" id="cNo" type="button" style="margin:0">Cancelar</button><button class="btn kill" id="cYes" type="button">Borrar</button></div></div>
+  <p class="note">Cada pregunta fallada pasa a tu test de falladas y sale de él cuando la aciertas 2 veces seguidas. Se guarda solo en este móvil.</p>
+ </div>
+ <p class="legal">Temporada 2026/27 · temario de la Circular 6 bis (RG RFEF, NRBC 2ª Federación y Protocolo FVS).<br>Herramienta de estudio independiente, no afiliada ni avalada por la RFEF, el CTA ni ninguna federación. La referencia válida es siempre la normativa oficial vigente.</p>
+</section>
+<style>.legal{font-size:13px;color:var(--soft);text-align:center;margin:4px 8px 0;line-height:1.45}</style>
+
+<style>
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.prog i{display:block;height:100%;background:var(--yel);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--soft);margin-bottom:10px;flex-wrap:wrap}
+.tag{background:var(--bg);border-radius:6px;padding:2px 8px;font-weight:600}
+.q{font-size:clamp(19px,5vw,22px);font-weight:600;line-height:1.35;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--bg);border:2px solid transparent;border-radius:12px;padding:12px 14px;min-height:52px;font-size:16px;line-height:1.35;transition:background .15s}
+.opt b{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--card);font-size:14px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.ko{background:var(--kobg);border-color:var(--ko)}.opt.ko b{background:var(--ko);color:#fff}
+.opt[disabled]{cursor:default}
+.exp{margin-top:16px;padding:14px;border-radius:12px;border-left:5px solid var(--ok);background:var(--okbg);font-size:15px}
+.exp.bad{border-color:var(--ko);background:var(--kobg)}
+.exp strong{display:block;font-size:16px;margin-bottom:4px}
+.exp .ref{display:inline-block;margin-top:8px;font-weight:600;font-size:13px;color:var(--soft)}
+.next{margin-top:14px}
+</style>
+<section id="vQuiz" class="hide">
+ <div class="card">
+  <div class="prog"><i id="pg"></i></div>
+  <div class="meta"><span id="cnt">1 de 15</span><span class="tag" id="cat"></span><span id="sc">✓ 0 · ✗ 0</span></div>
+  <p class="q" id="qt"></p>
+  <div class="opts" id="opts"></div>
+  <div class="exp hide" id="exp"></div>
+  <button class="btn go next hide" id="next" type="button">Siguiente</button>
+ </div>
+</section>
+
+<style>
+.res{text-align:center}
+.res .big{font-size:clamp(64px,20vw,96px)}
+.res .big small{font-size:.4em;color:var(--soft)}
+.verdict{font-size:18px;font-weight:600;margin:6px 0 18px}
+.rv{text-align:left;border-top:1px solid var(--line);padding:14px 0}
+.rv p{margin:0 0 6px}
+.rv .q2{font-weight:600}
+.rv .yours{color:var(--ko);font-size:15px}.rv .good{color:var(--ok);font-size:15px}
+.rv .r2{font-size:13px;color:var(--soft)}
+</style>
+<section id="vRes" class="hide">
+ <div class="card res">
+  <div class="big" id="rScore"></div>
+  <p class="verdict" id="rVer"></p>
+  <button class="btn go" id="again" type="button">Otro test</button>
+  <button class="btn fail" id="rFail" type="button"><span class="yc"></span><span id="rFailTxt">Repasar falladas</span></button>
+ </div>
+ <div class="card hide" id="rList"><h2 style="font-size:26px;margin-bottom:6px">Para repasar</h2><div id="rItems"></div></div>
+</section>
+</main>
+
+<script src="preguntas.js"></script>
+<script>
+{
+const Q=window.PREGUNTAS||[];
+const CATS={A:"Árbitros (Arts. 105-117)",L:"Licencias (Arts. 121-128)",P:"Partidos (Arts. 129-158)",I:"Instalaciones y publicidad",B:"Bases 2ª Federación",F:"Protocolo FVS"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const DB=Q.map(q=>({id:hash(q[2]),c:q[0],r:q[1],q:q[2],ok:q[3],o:[q[3],q[4],q[5],q[6]],e:q[7]}));
+const BY=Object.fromEntries(DB.map(d=>[d.id,d]));
+let mem=null;try{mem=window.localStorage}catch(e){}
+const load=(k,d)=>{try{const v=mem&&mem.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{mem&&mem.setItem(k,JSON.stringify(v))}catch(e){}};
+let fails=load("arb_fails",{});           // id -> aciertos seguidos (0 o 1)
+let done=load("arb_done",0);
+let sel=load("arb_cats",Object.keys(CATS));
+for(const id of Object.keys(fails))if(!BY[id])delete fails[id];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function show(v){for(const s of ["vHome","vQuiz","vRes"])$(s).classList.toggle("hide",s!==v);$("homeBtn").classList.toggle("hide",v==="vHome");window.scrollTo(0,0)}
+function home(){
+  const nf=Object.keys(fails).length;
+  $("sTot").textContent=DB.length;$("sFail").textContent=nf;$("sDone").textContent=done;
+  $("failTxt").textContent=nf?`Test de falladas (${nf})`:"Sin falladas todavía";$("startFail").disabled=!nf;
+  $("chips").innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${sel.includes(k)}">${esc(v)} · ${DB.filter(d=>d.c===k).length}</button>`).join("");
+  $("ttl").textContent="Reglamento interno";$("sub").textContent="Test tipo examen · RFEF, 2ª Federación y FVS";
+  $("conf").classList.add("hide");show("vHome");
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;
+  sel=sel.includes(k)?sel.filter(x=>x!==k):[...sel,k];if(!sel.length)sel=[k];save("arb_cats",sel);home()});
+$("n").addEventListener("input",()=>$("nOut").textContent=$("n").value);
+
+let T=null;
+function begin(list,mode){
+  T={items:list.map(d=>({d,o:shuffle(d.o)})),i:0,ok:0,ko:0,mode,wrong:[]};
+  $("ttl").textContent=mode==="fail"?"Test de falladas":"Test";
+  $("sub").textContent=`${list.length} preguntas · corrección al momento`;
+  show("vQuiz");paint();
+}
+$("start").addEventListener("click",()=>{
+  const pool=DB.filter(d=>sel.includes(d.c));const n=Math.min(+$("n").value,pool.length);
+  begin(shuffle(pool).slice(0,n),"norm")});
+const startFail=()=>{const ids=shuffle(Object.keys(fails));if(!ids.length)return;begin(ids.slice(0,20).map(id=>BY[id]),"fail")};
+$("startFail").addEventListener("click",startFail);$("rFail").addEventListener("click",startFail);
+$("again").addEventListener("click",home);$("homeBtn").addEventListener("click",home);
+$("reset").addEventListener("click",()=>$("conf").classList.remove("hide"));
+$("cNo").addEventListener("click",()=>$("conf").classList.add("hide"));
+$("cYes").addEventListener("click",()=>{fails={};save("arb_fails",fails);home()});
+
+function paint(){
+  const it=T.items[T.i],n=T.items.length;
+  $("pg").style.width=(T.i/n*100)+"%";
+  $("cnt").textContent=`${T.i+1} de ${n}`;$("cat").textContent=CATS[it.d.c];
+  $("sc").textContent=`✓ ${T.ok} · ✗ ${T.ko}`;
+  $("qt").textContent=it.d.q;
+  $("opts").innerHTML=it.o.map((o,j)=>`<button class="opt" type="button" data-j="${j}"><b>${"ABCD"[j]}</b><span>${esc(o)}</span></button>`).join("");
+  $("exp").className="exp hide";$("next").classList.add("hide");
+}
+$("opts").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b||b.disabled)return;
+  const it=T.items[T.i],pick=it.o[+b.dataset.j],good=pick===it.d.ok;
+  for(const x of $("opts").children){x.disabled=true;const t=it.o[+x.dataset.j];if(t===it.d.ok)x.classList.add("ok");}
+  if(!good)b.classList.add("ko");
+  const id=it.d.id;
+  if(good){T.ok++;if(id in fails){if(fails[id]>=1)delete fails[id];else fails[id]=1}}
+  else{T.ko++;fails[id]=0;T.wrong.push({d:it.d,pick})}
+  save("arb_fails",fails);
+  let extra="";if(good&&T.mode==="fail")extra=(id in fails)?" Un acierto más y sale de falladas.":" Sale de tus falladas.";
+  const ex=$("exp");ex.className="exp"+(good?"":" bad");
+  ex.innerHTML=`<strong>${good?"Correcto.":"Incorrecto."}${esc(extra)}</strong>${esc(it.d.e)}<br><span class="ref">${esc(it.d.r)}</span>`;
+  $("sc").textContent=`✓ ${T.ok} · ✗ ${T.ko}`;
+  $("next").textContent=T.i===T.items.length-1?"Ver resultado":"Siguiente";
+  $("next").classList.remove("hide");$("next").focus({preventScroll:true});
+  ex.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("next").addEventListener("click",()=>{T.i++;if(T.i<T.items.length){paint();window.scrollTo(0,0)}else finish()});
+
+function finish(){
+  done++;save("arb_done",done);
+  const n=T.items.length,nota=Math.round(T.ok/n*100)/10;
+  $("rScore").innerHTML=`${String(nota).replace(".",",")}<small> / 10</small>`;
+  $("rVer").textContent=`${T.ok} aciertos de ${n}`+(nota>=8?" · muy bien":nota>=5?" · aprobado, a pulir":" · toca repasar");
+  const nf=Object.keys(fails).length;$("rFailTxt").textContent=nf?`Repasar falladas (${nf})`:"Sin falladas";$("rFail").disabled=!nf;
+  $("rList").classList.toggle("hide",!T.wrong.length);
+  $("rItems").innerHTML=T.wrong.map(w=>`<div class="rv"><p class="q2">${esc(w.d.q)}</p><p class="yours">Tu respuesta: ${esc(w.pick)}</p><p class="good">Correcta: ${esc(w.d.ok)}</p><p class="r2">${esc(w.d.r)}</p></div>`).join("");
+  $("ttl").textContent="Resultado";$("sub").textContent=T.mode==="fail"?"Test de falladas":"Test";
+  show("vRes");
+}
+home();
+}
+</script>
+</body>
+</html>
